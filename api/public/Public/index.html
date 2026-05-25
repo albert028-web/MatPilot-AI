@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MatPilot AI</title>
+
+<style>
+body{
+    font-family: Arial;
+    background:#0f172a;
+    color:white;
+    text-align:center;
+    padding:40px;
+}
+
+input{
+    width:80%;
+    padding:12px;
+    border:none;
+    border-radius:10px;
+}
+
+button{
+    margin-top:10px;
+    padding:12px;
+    border:none;
+    border-radius:10px;
+    background:#22c55e;
+    color:white;
+    cursor:pointer;
+}
+
+.card{
+    margin-top:20px;
+    background:#1f2937;
+    padding:15px;
+    border-radius:10px;
+    white-space:pre-wrap;
+}
+</style>
+</head>
+
+<body>
+
+<h1>🍲 MatPilot AI</h1>
+
+<input id="input" placeholder="skriv f.eks billig middag i Oslo">
+
+<br>
+
+<button onclick="send()">Spør AI 🤖</button>
+
+<div id="output"></div>
+
+<script>
+async function send(){
+
+    const message = document.getElementById("input").value;
+
+    document.getElementById("output").innerHTML = "Tenker... 🤖";
+
+    const res = await fetch("/api/chat",{
+        method:"POST",
+        headers:{
+            "Content-Type":"application/json"
+        },
+        body:JSON.stringify({message})
+    });
+
+    const data = await res.json();
+
+    document.getElementById("output").innerHTML =
+    "<div class='card'>" + data.reply + "</div>";
+}
+</script>
+
+</body>
+</html>
